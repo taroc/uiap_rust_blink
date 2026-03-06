@@ -35,12 +35,22 @@ fn main() -> ! {
 
     I2c1::init();
 
-    if SSD1306::init_128x64().is_err() {
-        led_on();
+    let mut oled = SSD1306::new();
+
+    oled.init().ok();
+    oled.clear_buf();
+
+    for x in 0..128 {
+        for y in 0..64 {
+            if (x / 8) % 5 == 0 {
+                oled.draw_pixel(x, y, true);
+            }
+        }
     }
 
-    SSD1306::clear().ok();
-    SSD1306::test_pattern().ok();
+    oled.flush().ok();
+
+    led_on();
 
     loop {
         core::hint::spin_loop();
