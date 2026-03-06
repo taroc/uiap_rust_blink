@@ -42,7 +42,7 @@ fn main() -> ! {
 
     for x in 0..128 {
         for y in 0..64 {
-            if (x / 8) % 5 == 0 {
+            if (x / 8) % 2 == 0 {
                 oled.draw_pixel(x, y, true);
             }
         }

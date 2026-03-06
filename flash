@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -e
+
+MINICHLINK="/mnt/c/msys64/home/mktar/ch32fun/minichlink/minichlink.exe"
+BIN="firmware.bin"
+ELF="target/riscv32ec-unknown-none-elf/release/ch32v003-blinky-rust"
+
+echo "Building..."
+cargo build --release
+
+echo "Generating binary..."
+cargo objcopy --release -- -O binary "$BIN"
+
+echo "Flashing..."
+"$MINICHLINK" -c 0x1209b803 -w "$BIN" flash -b
+
+echo "Done."
