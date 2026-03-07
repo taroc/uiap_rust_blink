@@ -8,6 +8,7 @@ mod clock;
 mod gpio;
 mod i2c;
 mod register;
+mod seamless;
 mod ssd1306;
 
 use clock::Clock;
@@ -29,7 +30,7 @@ fn led_on() {
 #[entry]
 fn main() -> ! {
     let _clocks = Clock::init_48mhz();
-
+    seamless::init_v14();
     GPIOC::enable();
     GPIOC::init_led_pc0();
 
@@ -42,7 +43,7 @@ fn main() -> ! {
 
     for x in 0..128 {
         for y in 0..64 {
-            if (x / 8) % 2 == 0 {
+            if (x / 8) % 5 == 0 {
                 oled.draw_pixel(x, y, true);
             }
         }
