@@ -50,6 +50,7 @@ fn main() -> ! {
     }
 
     oled.flush().ok();
+    oled.display_on().ok();
 
     led_on();
 

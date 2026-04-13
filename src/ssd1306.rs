@@ -43,8 +43,11 @@ impl SSD1306 {
         self.cmd1(0xA4)?;
         self.cmd1(0xA6)?;
         self.cmd1(0x2E)?;
-        self.cmd1(0xAF)?;
         Ok(())
+    }
+
+    pub fn display_on(&self) -> Result<(), I2cError> {
+        self.cmd1(0xAF)
     }
 
     pub fn clear_buf(&mut self) {
@@ -59,6 +62,10 @@ impl SSD1306 {
         }
 
         let index = x + (y / 8) * WIDTH;
+        // y の下位3bitを使ってページ内のビット位置を作る
+        // 1 << (y & 7) なので、mask は次のどれか:
+        // 0000_0001 / 0000_0010 / 0000_0100 / 0000_1000 /
+        // 0001_0000 / 0010_0000 / 0100_0000 / 1000_0000
         let mask = 1 << (y & 7);
 
         if on {
